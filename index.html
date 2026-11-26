@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BeerHoney Team | CS2 Esports</title>
+    <meta name="description" content="BeerHoney Team — киберспортивная команда Counter-Strike 2. Состав, матчи и статистика.">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* =========================
+           ОСНОВА
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #080808;
+            color: #fff;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        :root {
+            --gold: #d6a83c;
+            --gold-light: #f0ca68;
+            --dark: #080808;
+            --card: #131313;
+            --gray: #888;
+            --border: #292929;
+        }
+
+
+        /* =========================
+           ШАПКА
+        ========================= */
+
+        .header {
+            position: relative;
+            z-index: 100;
+            background: #090909;
+            border-bottom: 1px solid rgba(214, 168, 60, 0.25);
+        }
+
+        .header-container {
+            max-width: 1300px;
+            margin: auto;
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .logo-text span {
+            color: var(--gold);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav a {
+            color: #aaa;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            transition: 0.3s;
+        }
+
+        .nav a:hover {
+            color: var(--gold);
+        }
+
+        .nav .nav-button {
+            border: 1px solid var(--gold);
+            padding: 12px 18px;
+            color: var(--gold);
+        }
+
+        .nav .nav-button:hover {
+            background: var(--gold);
+            color: #000;
+        }
+
+        .menu-button {
+            display: none;
+            cursor: pointer;
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 10px 14px;
+            font-size: 13px;
+        }
+
+
+        /* =========================
+           ГЛАВНЫЙ БАННЕР
+        ========================= */
+
+        .hero {
+            min-height: 680px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(0,0,0,0.97) 0%,
+                    rgba(0,0,0,0.83) 40%,
+                    rgba(0,0,0,0.35) 100%
+                ),
+                url("images/team-banner.jpg") center/cover no-repeat;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(
+                    0deg,
+                    #080808 0%,
+                    transparent 25%,
+                    transparent 80%,
+                    rgba(0,0,0,0.3) 100%
+                );
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: "";
+            height: 3px;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(
+                90deg,
+                #80601e,
+                #e2b64c,
+                #80601e
+            );
+        }
+
+        .hero-container {
+            max-width: 1300px;
+            width: 100%;
+            margin: auto;
+            padding: 90px 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-label {
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 5px;
+        }
+
+        .hero h1 {
+            font-size: clamp(60px, 9vw, 115px);
+            font-weight: 900;
+            line-height: 0.9;
+            letter-spacing: -4px;
+            margin: 25px 0;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero-description {
+            max-width: 470px;
+            font-size: 16px;
+            color: #aaa;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px 27px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .button-gold {
+            background: var(--gold);
+            color: #080808;
+        }
+
+        .button-gold:hover {
+            background: var(--gold-light);
+            transform: translateY(-3px);
+        }
+
+        .button-outline {
+            border: 1px solid var(--gold);
+            color: var(--gold);
+        }
+
+        .button-outline:hover {
+            background: var(--gold);
+            color: #000;
+        }
+
+
+        /* =========================
+           КОРОТКАЯ СТАТИСТИКА
+        ========================= */
+
+        .quick-stats {
+            background: #101010;
+            border-top: 1px solid #242424;
+            border-bottom: 1px solid #242424;
+        }
+
+        .quick-stats-container {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .quick-stat {
+            text-align: center;
+            padding: 30px 15px;
+            border-right: 1px solid #292929;
+        }
+
+        .quick-stat:last-child {
+            border-right: none;
+        }
+
+        .quick-stat strong {
+            display: block;
+            color: var(--gold);
+            font-size: 30px;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+
+        .quick-stat span {
+            color: #777;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+
+        /* =========================
+           ОБЩЕЕ ОФОРМЛЕНИЕ СЕКЦИЙ
+        ========================= */
+
+        .section {
+            padding: 90px 20px;
+        }
+
+        .section-container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .section-header {
+            margin-bottom: 45px;
+        }
+
+        .section-header.center {
+            text-align: center;
+        }
+
+        .section-label {
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 5px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(35px, 5vw, 60px);
+            font-weight: 900;
+            margin: 15px 0;
+        }
+
+        .section-header h2 span {
+            color: var(--gold);
+        }
+
+        .section-header p {
+            color: #777;
+            line-height: 1.7;
+        }
+
+
+        /* =========================
+           КРАТКИЙ СОСТАВ
+        ========================= */
+
+        .roster-section {
+            background: #0a0a0a;
+        }
+
+        .roster-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 18px;
+        }
+
+        .player-card {
+            position: relative;
+            background: #141414;
+            border: 1px solid #292929;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .player-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-7px);
+            box-shadow: 0 10px 30px rgba(214, 168, 60, 0.1);
+        }
+
+        .player-photo {
+            height: 260px;
+            background: linear-gradient(#272117, #111);
+            overflow: hidden;
+        }
+
+        .player-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.4s;
+        }
+
+        .player-card:hover .player-photo img {
+            transform: scale(1.05);
+        }
+
+        .player-number {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 2;
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .player-info {
+            padding: 18px 10px;
+            text-align: center;
+        }
+
+        .player-info .role {
+            color: var(--gold);
+            font-size: 9px;
+            letter-spacing: 3px;
+        }
+
+        .player-info h3 {
+            font-size: 15px;
+            margin: 10px 0;
+            font-weight: 900;
+        }
+
+        .player-info .nickname {
+            color: #777;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        .player-link {
+            display: block;
+        }
+
+        .section-footer {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+
+        /* =========================
+           ПОСЛЕДНИЙ МАТЧ
+        ========================= */
+
+        .last-match-section {
+            background: #080808;
+        }
+
+        .match-preview {
+            max-width: 900px;
+            margin: auto;
+            background: #131313;
+            border: 1px solid #292929;
+            padding: 35px;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .match-preview:hover {
+            border-color: #80601e;
+        }
+
+        .match-status {
+            color: var(--gold);
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .match-versus {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .match-team {
+            text-align: center;
+        }
+
+        .match-team img {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            margin: 0 auto 15px;
+        }
+
+        .match-team h3 {
+            font-size: 16px;
+            font-weight: 900;
+        }
+
+        .match-team p {
+            color: #777;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-top: 7px;
+        }
+
+        .match-result {
+            text-align: center;
+        }
+
+        .match-result strong {
+            font-size: 45px;
+            font-weight: 900;
+            letter-spacing: 5px;
+        }
+
+        .match-result span {
+            display: block;
+            color: #777;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+
+        .match-details {
+            text-align: center;
+            margin-top: 30px;
+            color: #777;
+            font-size: 12px;
+        }
+
+
+        /* =========================
+           О КОМАНДЕ
+        ========================= */
+
+        .about-section {
+            background: #111;
+        }
+
+        .about-content {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            color: #999;
+            line-height: 2;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+
+        /* =========================
+           ФУТЕР
+        ========================= */
+
+        .footer {
+            background: #050505;
+            border-top: 1px solid #292929;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: 4px;
+        }
+
+        .footer-logo span {
+            color: var(--gold);
+        }
+
+        .footer-description {
+            color: #666;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-top: 12px;
+        }
+
+        .footer-author {
+            display: inline-block;
+            color: var(--gold);
+            margin-top: 22px;
+            font-size: 13px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .footer-author:hover {
+            color: var(--gold-light);
+        }
+
+        .copyright {
+            color: #444;
+            font-size: 11px;
+            margin-top: 20px;
+        }
+
+
+        /* =========================
+           АДАПТАЦИЯ
+        ========================= */
+
+        @media (max-width: 1000px) {
+            .roster-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .player-photo {
+                height: 250px;
+            }
+
+            .hero {
+                min-height: 600px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .header-container {
+                padding: 12px 18px;
+            }
+
+            .logo img {
+                width: 42px;
+                height: 42px;
+            }
+
+            .logo-text {
+                font-size: 16px;
+            }
+
+            .menu-button {
+                display: block;
+            }
+
+            .nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #0b0b0b;
+                border-bottom: 1px solid var(--gold);
+                padding: 25px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 23px;
+            }
+
+            .nav.active {
+                display: flex;
+            }
+
+            .nav .nav-button {
+                display: inline-block;
+            }
+
+            .hero {
+                min-height: 570px;
+                background-position: center;
+            }
+
+            .hero-container {
+                padding: 65px 22px;
+            }
+
+            .hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .hero-description {
+                font-size: 14px;
+            }
+
+            .quick-stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .quick-stat {
+                border-bottom: 1px solid #292929;
+                padding: 22px 10px;
+            }
+
+            .quick-stat:nth-child(2) {
+                border-right: none;
+            }
+
+            .quick-stat:nth-child(3),
+            .quick-stat:nth-child(4) {
+                border-bottom: none;
+            }
+
+            .section {
+                padding: 65px 15px;
+            }
+
+            .roster-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .player-photo {
+                height: 210px;
+            }
+
+            .player-info {
+                padding: 14px 7px;
+            }
+
+            .player-info h3 {
+                font-size: 13px;
+            }
+
+            .match-preview {
+                padding: 22px 12px;
+            }
+
+            .match-versus {
+                gap: 10px;
+            }
+
+            .match-team img {
+                width: 65px;
+                height: 65px;
+            }
+
+            .match-team h3 {
+                font-size: 12px;
+            }
+
+            .match-result strong {
+                font-size: 30px;
+                letter-spacing: 2px;
+            }
+
+            .match-result span {
+                font-size: 8px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .player-photo {
+                height: 175px;
+            }
+
+            .hero-buttons {
+                gap: 10px;
+            }
+
+            .button {
+                padding: 14px 17px;
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         ШАПКА САЙТА
+    ========================= -->
+
+    <header class="header">
+        <div class="header-container">
+
+            <a href="index.html" class="logo">
+                <img src="images/logo.jpg" alt="BeerHoney Logo">
+
+                <div class="logo-text">
+                    BEER<span>HONEY</span>
+                </div>
+            </a>
+
+            <button class="menu-button" id="menuButton">
+                ☰ МЕНЮ
+            </button>
+
+            <nav class="nav" id="navMenu">
+                <a href="index.html">ГЛАВНАЯ</a>
+                <a href="team.html">СОСТАВ</a>
+                <a href="matches.html">МАТЧИ</a>
+                <a href="stats.html">СТАТИСТИКА</a>
+                <a href="news.html" class="nav-button">НОВОСТИ</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- =========================
+         ГЛАВНЫЙ ЭКРАН
+    ========================= -->
+
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-container">
+
+                <div class="hero-label">
+                    COUNTER-STRIKE 2 • ESPORTS
+                </div>
+
+                <h1>
+                    BEER<br>
+                    <span>HONEY</span>
+                </h1>
+
+                <p class="hero-description">
+                    Пять игроков. Одна команда.
+                    Наша цель — побеждать.
+                    Добро пожаловать в BeerHoney Team.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="team.html" class="button button-gold">
+                        НАШ СОСТАВ
+                    </a>
+
+                    <a href="matches.html" class="button button-outline">
+                        МАТЧИ
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             КРАТКАЯ СТАТИСТИКА
+        ========================= -->
+
+        <section class="quick-stats">
+
+            <div class="quick-stats-container">
+
+                <div class="quick-stat">
+                    <strong>5</strong>
+                    <span>ИГРОКОВ</span>
+                </div>
+
+                <div class="quick-stat">
+                    <strong>CS2</strong>
+                    <span>ДИСЦИПЛИНА</span>
+                </div>
+
+                <div class="quick-stat">
+                    <strong>BEERHONEY</strong>
+                    <span>НАЗВАНИЕ КОМАНДЫ</span>
+                </div>
+
+                <div class="quick-stat">
+                    <strong>2026</strong>
+                    <span>СЕЗОН</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             ПРЕВЬЮ СОСТАВА
+        ========================= -->
+
+        <section class="section roster-section" id="roster">
+
+            <div class="section-container">
+
+                <div class="section-header center">
+                    <div class="section-label">
+                        THE ROSTER
+                    </div>
+
+                    <h2>
+                        НАШ <span>СОСТАВ</span>
+                    </h2>
+
+                    <p>
+                        Пять игроков, представляющих BeerHoney.
+                    </p>
+                </div>
+
+
+                <div class="roster-grid">
+
+                    <!-- ХАПАЕВ ШАБИТ -->
+                    <a href="players/hapaev.html" class="player-card player-link">
+
+                        <div class="player-number">01</div>
+
+                        <div class="player-photo">
+                            <img src="images/hapaev.jpg"
+                                 alt="Хапаев Шабит"
+                                 onerror="this.style.display='none'">
+                        </div>
+
+                        <div class="player-info">
+                            <div class="role">PLAYER</div>
+                            <h3>ХАПАЕВ ШАБИТ</h3>
+                            <div class="nickname">HAPAEV</div>
+                        </div>
+
+                    </a>
+
+
+                    <!-- МАЗАФАКА -->
+                    <a href="players/mazafaka.html" class="player-card player-link">
+
+                        <div class="player-number">02</div>
+
+                        <div class="player-photo">
+                            <img src="images/mazafaka.jpg"
+                                 alt="Мазафака"
+                                 onerror="this.style.display='none'">
+                        </div>
+
+                        <div class="player-info">
+                            <div class="role">PLAYER</div>
+                            <h3>МАЗАФАКА</h3>
+                            <div class="nickname">MAZAFAKA</div>
+                        </div>
+
+                    </a>
+
+
+                    <!-- BENZO -->
+                    <a href="players/benzo.html" class="player-card player-link">
+
+                        <div class="player-number">03</div>
+
+                        <div class="player-photo">
+                            <img src="images/benzo.jpg"
+                                 alt="Benzo"
+                                 onerror="this.style.display='none'">
+                        </div>
+
+                        <div class="player-info">
+                            <div class="role">PLAYER</div>
+                            <h3>BENZO</h3>
+                            <div class="nickname">BENZO</div>
+                        </div>
+
+                    </a>
+
+
+                    <!-- M1TROET -->
+                    <a href="players/m1troet.html" class="player-card player-link">
+
+                        <div class="player-number">04</div>
+
+                        <div class="player-photo">
+                            <img src="images/m1troet.jpg"
+                                 alt="M1troet"
+                                 onerror="this.style.display='none'">
+                        </div>
+
+                        <div class="player-info">
+                            <div class="role">PLAYER</div>
+                            <h3>M1TROET</h3>
+                            <div class="nickname">M1TROET</div>
+                        </div>
+
+                    </a>
+
+
+                    <!-- SANTA -->
+                    <a href="players/santa.html" class="player-card player-link">
+
+                        <div class="player-number">05</div>
+
+                        <div class="player-photo">
+                            <img src="images/santa.jpg"
+                                 alt="Santa"
+                                 onerror="this.style.display='none'">
+                        </div>
+
+                        <div class="player-info">
+                            <div class="role">PLAYER</div>
+                            <h3>SANTA</h3>
+                            <div class="nickname">SANTA</div>
+                        </div>
+
+                    </a>
+
+                </div>
+
+
+                <div class="section-footer">
+                    <a href="team.html" class="button button-outline">
+                        ВСЕ ИГРОКИ И ИНФОРМАЦИЯ →
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             ПОСЛЕДНИЙ МАТЧ
+        ========================= -->
+
+        <section class="section last-match-section" id="last-match">
+
+            <div class="section-container">
+
+                <div class="section-header center">
+                    <div class="section-label">
+                        MATCH HISTORY
+                    </div>
+
+                    <h2>
+                        ПОСЛЕДНИЙ <span>МАТЧ</span>
+                    </h2>
+
+                    <p>
+                        Следи за результатами BeerHoney.
+                    </p>
+                </div>
+
+
+                <div class="match-preview">
+
+                    <div class="match-status">
+                        MATCH RESULT
+                    </div>
+
+                    <div class="match-versus">
+
+                        <div class="match-team">
+                            <img src="images/logo.jpg"
+                                 alt="BeerHoney">
+
+                            <h3>BEERHONEY</h3>
+
+                            <p>OUR TEAM</p>
+                        </div>
+
+
+                        <div class="match-result">
+                            <strong>— : —</strong>
+
+                            <span>VS</span>
+                        </div>
+
+
+                        <div class="match-team">
+                            <img src="images/logo.jpg"
+                                 alt="Opponent">
+
+                            <h3>OPPONENT</h3>
+
+                            <p>RIVAL TEAM</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="match-details">
+                        Результат матча появится здесь
+                    </div>
+
+                </div>
+
+
+                <div class="section-footer">
+                    <a href="matches.html" class="button button-gold">
+                        ВСЕ МАТЧИ И РЕЗУЛЬТАТЫ →
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             О КОМАНДЕ
+        ========================= -->
+
+        <section class="section about-section">
+
+            <div class="section-container">
+
+                <div class="section-header center">
+                    <div class="section-label">
+                        ABOUT US
+                    </div>
+
+                    <h2>
+                        О <span>BEERHONEY</span>
+                    </h2>
+                </div>
+
+
+                <div class="about-content">
+
+                    <p>
+                        BeerHoney — команда Counter-Strike 2,
+                        объединённая общей целью, командной игрой
+                        и желанием побеждать.
+                    </p>
+
+                    <p>
+                        Здесь каждый раунд имеет значение.
+                        Здесь каждый игрок — часть команды.
+                        Здесь мы играем до конца.
+                    </p>
+
+                </div>
+
+
+                <div class="section-footer">
+                    <a href="team.html" class="button button-outline">
+                        УЗНАТЬ О КОМАНДЕ БОЛЬШЕ →
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         ПОДВАЛ
+    ========================= -->
+
+    <footer class="footer">
+
+        <div class="footer-logo">
+            BEER<span>HONEY</span> TEAM
+        </div>
+
+        <div class="footer-description">
+            COUNTER-STRIKE 2 ESPORTS
+        </div>
+
+        <a href="https://instagram.com/makk_sem"
+           class="footer-author"
+           target="_blank"
+           rel="noopener noreferrer">
+            @makk_sem
+        </a>
+
+        <div class="copyright">
+            © 2026 BEERHONEY TEAM. ALL RIGHTS RESERVED.
+        </div>
+
+    </footer>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
+
+    <script src="js/main.js"></script>
+
+    <script>
+        const menuButton = document.getElementById("menuButton");
+        const navMenu = document.getElementById("navMenu");
+
+        menuButton.addEventListener("click", function () {
+            navMenu.classList.toggle("active");
+        });
+
+        navMenu.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navMenu.classList.remove("active");
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Хапаев Шабит | BeerHoney</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        body {
+            background: #080808;
+            color: #f5f5f5;
+        }
+
+        .player-page {
+            min-height: 100vh;
+            padding: 60px 20px 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .player-page::before {
+            content: "";
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(214, 164, 55, 0.10), transparent 70%);
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            pointer-events: none;
+        }
+
+        .player-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #d6a437;
+            text-decoration: none;
+            margin-bottom: 40px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: #fff;
+            transform: translateX(-4px);
+        }
+
+        .player-profile {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .player-photo {
+            height: 600px;
+            border: 1px solid rgba(214, 164, 55, 0.3);
+            background:
+                linear-gradient(145deg, #1b1b1b, #080808);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .player-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-placeholder {
+            text-align: center;
+            color: #d6a437;
+        }
+
+        .photo-placeholder span {
+            font-size: 100px;
+            font-weight: 900;
+            opacity: 0.2;
+        }
+
+        .photo-placeholder p {
+            color: #777;
+            font-size: 13px;
+            letter-spacing: 3px;
+        }
+
+        .player-info {
+            padding: 20px 0;
+        }
+
+        .player-label {
+            color: #d6a437;
+            font-size: 13px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .player-name {
+            font-size: clamp(40px, 6vw, 80px);
+            font-weight: 900;
+            line-height: 0.95;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .player-nickname {
+            font-size: 24px;
+            color: #d6a437;
+            letter-spacing: 3px;
+            margin-bottom: 35px;
+        }
+
+        .player-divider {
+            width: 80px;
+            height: 3px;
+            background: #d6a437;
+            margin-bottom: 35px;
+        }
+
+        .player-description {
+            color: #888;
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 500px;
+            margin-bottom: 40px;
+        }
+
+        .player-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .stat-box {
+            padding: 22px 10px;
+            background: #111;
+            border: 1px solid #242424;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-box strong {
+            display: block;
+            color: #d6a437;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .stat-box span {
+            color: #777;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .player-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #d6a437;
+            color: #080808;
+            text-decoration: none;
+            font-weight: 800;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .player-button:hover {
+            background: #f0c45e;
+            transform: translateY(-3px);
+        }
+
+        .player-footer {
+            text-align: center;
+            padding: 35px 20px;
+            color: #666;
+            border-top: 1px solid #1d1d1d;
+            font-size: 13px;
+        }
+
+        .player-footer a {
+            color: #d6a437;
+            text-decoration: none;
+        }
+
+        @media (max-width: 800px) {
+            .player-profile {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .player-photo {
+                height: 400px;
+            }
+
+            .player-name {
+                font-size: 48px;
+            }
+
+            .player-page {
+                padding-top: 30px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .player-photo {
+                height: 320px;
+            }
+
+            .player-name {
+                font-size: 38px;
+            }
+
+            .player-stats {
+                gap: 7px;
+            }
+
+            .stat-box {
+                padding: 15px 5px;
+            }
+
+            .stat-box strong {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="../index.html">
+                    <img src="../images/logo.jpg" alt="BeerHoney">
+                </a>
+            </div>
+
+            <nav class="nav">
+                <a href="../index.html">Главная</a>
+                <a href="../team.html">Состав</a>
+                <a href="../matches.html">Матчи</a>
+                <a href="../stats.html">Статистика</a>
+                <a href="../news.html">Новости</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="player-page">
+        <div class="player-container">
+
+            <a href="../team.html" class="back-link">
+                ← НАЗАД К СОСТАВУ
+            </a>
+
+            <section class="player-profile">
+
+                <div class="player-photo">
+                    <div class="photo-placeholder">
+                        <span>BH</span>
+                        <p>PLAYER PHOTO COMING SOON</p>
+                    </div>
+                </div>
+
+                <div class="player-info">
+
+                    <div class="player-label">
+                        BEERHONEY TEAM
+                    </div>
+
+                    <h1 class="player-name">
+                        Хапаев<br>Шабит
+                    </h1>
+
+                    <div class="player-nickname">
+                        HAPAEV
+                    </div>
+
+                    <div class="player-divider"></div>
+
+                    <p class="player-description">
+                        Информация об игроке появится совсем скоро.
+                        Следите за обновлениями BeerHoney Team.
+                    </p>
+
+                    <div class="player-stats">
+                        <div class="stat-box">
+                            <strong>—</strong>
+                            <span>Матчи</span>
+                        </div>
+
+                        <div class="stat-box">
+                            <strong>—</strong>
+                            <span>Победы</span>
+                        </div>
+
+                        <div class="stat-box">
+                            <strong>—</strong>
+                            <span>Рейтинг</span>
+                        </div>
+                    </div>
+
+                    <a href="../team.html" class="player-button">
+                        ВЕРНУТЬСЯ К СОСТАВУ
+                    </a>
+
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="player-footer">
+        BEERHONEY TEAM © 2026 ·
+        <a href="https://instagram.com/makk_sem" target="_blank">
+            @makk_sem
+        </a>
+    </footer>
+
+</body>
+</html>

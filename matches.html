@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Матчи | BeerHoney</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* Локальное оформление страницы матчей — все классы с bhm-, чтобы не конфликтовать с общим CSS */
+.bhm-page, .bhm-page * { box-sizing:border-box; }
+.bhm-page { background:#080808; color:#f5f5f5; min-height:100vh; padding:55px 20px 90px; position:relative; overflow:hidden; font-family:Arial,Helvetica,sans-serif; }
+.bhm-page::before { content:""; position:absolute; width:700px; height:700px; top:0; left:50%; transform:translateX(-50%); background:radial-gradient(circle,rgba(214,164,55,.08),transparent 70%); pointer-events:none; }
+.bhm-container { width:100%; max-width:1200px; margin:0 auto; position:relative; z-index:1; }
+.bhm-heading { margin:30px 0 15px; font-size:clamp(48px,8vw,100px); font-weight:900; line-height:.95; text-transform:uppercase; color:#f5f5f5; }
+.bhm-heading span, .bhm-section-title span { color:#d6a437; }
+.bhm-subtitle { color:#888; font-size:16px; line-height:1.7; margin:0 0 55px; }
+.bhm-section-title { font-size:clamp(23px,4vw,32px); font-weight:900; text-transform:uppercase; margin:0 0 25px; color:#f5f5f5; }
+.bhm-feature { width:100%; background:linear-gradient(135deg,#111,#171717,#101010); border:1px solid rgba(214,164,55,.45); border-radius:14px; padding:clamp(20px,4vw,35px); margin:0 0 65px; overflow:hidden; }
+.bhm-feature-label { color:#d6a437; font-size:12px; font-weight:800; letter-spacing:3px; text-transform:uppercase; margin:0 0 32px; }
+.bhm-versus { display:grid; grid-template-columns:minmax(0,1fr) minmax(100px,auto) minmax(0,1fr); align-items:center; gap:clamp(8px,2vw,20px); width:100%; margin:0 0 32px; }
+.bhm-team-name { min-width:0; margin:0; padding:0; background:none; border:0; box-shadow:none; text-align:center; font-size:clamp(18px,3.4vw,42px); font-weight:900; line-height:1.15; text-transform:uppercase; color:#f5f5f5; overflow-wrap:anywhere; }
+.bhm-team-name.gold { color:#d6a437; }
+.bhm-score { display:flex; justify-content:center; align-items:center; gap:8px; white-space:nowrap; color:#d6a437; font-size:clamp(30px,5vw,60px); line-height:1; font-weight:900; margin:0; padding:0; background:none; border:0; box-shadow:none; }
+.bhm-score span { display:inline; width:auto; height:auto; margin:0; padding:0; background:none; border:0; box-shadow:none; }
+.bhm-details { text-align:center; color:#888; font-size:14px; line-height:1.9; margin:0; padding:0; background:none; border:0; box-shadow:none; }
+.bhm-details p { margin:5px 0; padding:0; background:none; border:0; }
+.bhm-details strong { color:#ddd; }
+.bhm-history { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+.bhm-card { min-width:0; background:#111; border:1px solid #292929; border-radius:10px; padding:25px; transition:border-color .25s,transform .25s; box-shadow:none; }
+.bhm-card:hover { border-color:rgba(214,164,55,.4); transform:translateY(-3px); }
+.bhm-card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; margin:0 0 25px; color:#888; font-size:11px; letter-spacing:1px; text-transform:uppercase; }
+.bhm-card-status { color:#d6a437; text-align:right; }
+.bhm-card-versus { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:8px; margin:0 0 22px; width:100%; }
+.bhm-card-team { min-width:0; margin:0; text-align:center; font-size:clamp(14px,2vw,22px); line-height:1.2; font-weight:900; text-transform:uppercase; color:#f5f5f5; overflow-wrap:anywhere; background:none; border:0; padding:0; box-shadow:none; }
+.bhm-card-team.gold { color:#d6a437; }
+.bhm-card-score { margin:0; padding:0; text-align:center; white-space:nowrap; color:#d6a437; font-size:clamp(22px,3vw,35px); font-weight:900; background:none; border:0; box-shadow:none; }
+.bhm-card-bottom { border-top:1px solid #292929; padding-top:16px; margin:0; color:#777; font-size:12px; letter-spacing:1px; text-transform:uppercase; background:none; border-left:0; border-right:0; border-bottom:0; }
+.bhm-note { margin:30px 0 0; padding:30px 20px; border:1px dashed #333; border-radius:10px; text-align:center; color:#777; line-height:1.8; background:transparent; box-shadow:none; }
+.bhm-note strong { display:block; color:#d6a437; margin:0 0 8px; background:none; border:0; padding:0; }
+.bhm-footer { text-align:center; padding:35px 20px; color:#666; border-top:1px solid #1d1d1d; font-size:13px; background:#080808; }
+.bhm-footer a { color:#d6a437; text-decoration:none; background:none; border:0; padding:0; }
+@media(max-width:750px){ .bhm-page{padding:35px 15px 70px;} .bhm-feature{padding:22px 14px;} .bhm-versus{grid-template-columns:minmax(0,1fr) minmax(78px,auto) minmax(0,1fr);gap:6px;} .bhm-team-name{font-size:clamp(14px,4vw,24px);} .bhm-score{font-size:clamp(27px,7vw,42px);gap:4px;} .bhm-history{grid-template-columns:1fr;} .bhm-card{padding:20px;} .bhm-card-versus{gap:6px;} .bhm-card-team{font-size:clamp(14px,4vw,20px);} .bhm-card-score{font-size:27px;} }
+@media(max-width:400px){ .bhm-versus{grid-template-columns:minmax(0,1fr) minmax(68px,auto) minmax(0,1fr);gap:3px;} .bhm-team-name{font-size:13px;} .bhm-score{font-size:24px;} .bhm-feature-label{font-size:10px;letter-spacing:2px;} .bhm-card{padding:15px;} }
+</style>
+</head>
+<body>
+<header class="header"><div class="container"><div class="logo"><a href="index.html"><img src="images/logo.jpg" alt="BeerHoney"></a></div><nav class="nav"><a href="index.html">Главная</a><a href="team.html">Состав</a><a href="matches.html">Матчи</a><a href="stats.html">Статистика</a><a href="news.html">Новости</a></nav></div></header>
+<main class="bhm-page"><div class="bhm-container">
+<h1 class="bhm-heading">MATCH<span>ES</span></h1>
+<p class="bhm-subtitle">История игр, результаты и выступления BEERHONEY.</p>
+<h2 class="bhm-section-title">Последний <span>матч</span></h2>
+<section class="bhm-feature"><div class="bhm-feature-label">BEERHONEY · MATCH CENTER</div>
+<div class="bhm-versus"><h2 class="bhm-team-name gold">BEERHONEY</h2><div class="bhm-score"><span>—</span><span>:</span><span>—</span></div><h2 class="bhm-team-name">OPPONENT</h2></div>
+<div class="bhm-details"><p><strong>Дата матча:</strong> скоро будет добавлена</p><p><strong>Карта:</strong> скоро будет добавлена</p><p><strong>Статус:</strong> ожидает заполнения</p></div></section>
+<h2 class="bhm-section-title">История <span>матчей</span></h2>
+<div class="bhm-history">
+<article class="bhm-card"><div class="bhm-card-top"><span>BEERHONEY</span><span class="bhm-card-status">Результат TBD</span></div><div class="bhm-card-versus"><h3 class="bhm-card-team gold">BEERHONEY</h3><div class="bhm-card-score">— : —</div><h3 class="bhm-card-team">OPPONENT</h3></div><div class="bhm-card-bottom">MAP: — &nbsp; | &nbsp; DATE: —</div></article>
+<article class="bhm-card"><div class="bhm-card-top"><span>BEERHONEY</span><span class="bhm-card-status">Результат TBD</span></div><div class="bhm-card-versus"><h3 class="bhm-card-team gold">BEERHONEY</h3><div class="bhm-card-score">— : —</div><h3 class="bhm-card-team">OPPONENT</h3></div><div class="bhm-card-bottom">MAP: — &nbsp; | &nbsp; DATE: —</div></article>
+</div>
+<div class="bhm-note"><strong>ИСТОРИЯ BEERHONEY</strong>Здесь будут отображаться сыгранные матчи, соперники, карты, даты и результаты команды.</div>
+</div></main>
+<footer class="bhm-footer">BEERHONEY TEAM © 2026 · <a href="https://instagram.com/makk_sem" target="_blank" rel="noopener">@makk_sem</a></footer>
+</body></html>

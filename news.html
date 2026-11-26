@@ -1,0 +1,419 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новости | BeerHoney</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* ОСНОВА СТРАНИЦЫ */
+        body {
+            background: #080808 !important;
+            color: #f5f5f5;
+        }
+
+        .content-page {
+            min-height: 100vh;
+            padding: 60px 20px 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content-page::before {
+            content: "";
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(
+                circle,
+                rgba(214, 164, 55, 0.08),
+                transparent 70%
+            );
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            pointer-events: none;
+        }
+
+        .page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-home {
+            display: inline-block;
+            color: #d6a437 !important;
+            text-decoration: none !important;
+            font-size: 13px;
+            letter-spacing: 1px;
+            background: transparent !important;
+            padding: 0 !important;
+            border: none !important;
+        }
+
+        .back-home:hover {
+            color: #fff !important;
+        }
+
+        /* ЗАГОЛОВОК */
+        .page-heading {
+            margin: 35px 0 15px;
+            font-size: clamp(40px, 7vw, 75px);
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 1;
+            color: #f5f5f5;
+        }
+
+        .page-heading span {
+            color: #d6a437;
+        }
+
+        .page-subtitle {
+            color: #777;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 45px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin: 45px 0 20px;
+            color: #f5f5f5;
+        }
+
+        .section-title span {
+            color: #d6a437;
+        }
+
+        /* СЕТКА НОВОСТЕЙ */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        /* КАРТОЧКА */
+        .news-card {
+            background: #111 !important;
+            border: 1px solid #292929 !important;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+            box-shadow: none !important;
+            padding: 0 !important;
+        }
+
+        .news-card:hover {
+            border-color: rgba(214, 164, 55, 0.5) !important;
+            transform: translateY(-4px);
+            box-shadow: none !important;
+        }
+
+        /* КАРТИНКА / ВИЗУАЛ */
+        .news-visual {
+            height: 220px;
+            background: linear-gradient(145deg, #202020, #090909) !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border-bottom: 1px solid #292929;
+            padding: 0 !important;
+            margin: 0 !important;
+            box-shadow: none !important;
+        }
+
+        .news-visual::before,
+        .news-visual::after {
+            display: none !important;
+            content: none !important;
+        }
+
+        .news-visual span {
+            color: #d6a437 !important;
+            background: transparent !important;
+            font-size: 60px;
+            font-weight: 900;
+            opacity: 0.5;
+            padding: 0 !important;
+            margin: 0 !important;
+            border: none !important;
+            box-shadow: none !important;
+            width: auto !important;
+            height: auto !important;
+            display: inline-block !important;
+        }
+
+        /* ТЕКСТ КАРТОЧКИ */
+        .news-content {
+            padding: 25px !important;
+            background: #111 !important;
+            box-shadow: none !important;
+        }
+
+        .news-category {
+            color: #d6a437 !important;
+            background: transparent !important;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            padding: 0 !important;
+            border: none !important;
+            box-shadow: none !important;
+            display: block;
+        }
+
+        .news-title {
+            font-size: 22px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin: 0 0 15px;
+            line-height: 1.3;
+            color: #f5f5f5;
+            background: transparent !important;
+            padding: 0 !important;
+            border: none !important;
+        }
+
+        .news-description {
+            color: #888 !important;
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 0;
+            background: transparent !important;
+            padding: 0 !important;
+            border: none !important;
+        }
+
+        /* ДАТА — ЗАЩИТА ОТ ЖЁЛТОГО ФОНА ИЗ ОБЩЕГО CSS */
+        .news-card .news-date,
+        .news-card div.news-date {
+            display: block !important;
+            color: #666 !important;
+            background: transparent !important;
+            background-color: transparent !important;
+            background-image: none !important;
+            border: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+            font-size: 11px !important;
+            margin: 20px 0 0 !important;
+            padding: 0 !important;
+            letter-spacing: 1px;
+            width: auto !important;
+            min-width: 0 !important;
+            max-width: none !important;
+            height: auto !important;
+            min-height: 0 !important;
+            text-transform: none !important;
+            position: static !important;
+            transform: none !important;
+        }
+
+        .news-card .news-date::before,
+        .news-card .news-date::after {
+            content: none !important;
+            display: none !important;
+            background: none !important;
+        }
+
+        /* НИЖНИЙ БЛОК */
+        .news-placeholder {
+            border: 1px dashed #333 !important;
+            border-radius: 10px;
+            padding: 35px 20px !important;
+            text-align: center;
+            color: #777 !important;
+            line-height: 1.8;
+            margin-top: 30px;
+            background: transparent !important;
+            box-shadow: none !important;
+        }
+
+        .news-placeholder strong {
+            display: block;
+            color: #f5f5f5;
+            margin-bottom: 12px;
+            background: transparent !important;
+            padding: 0 !important;
+            border: none !important;
+        }
+
+        /* ФУТЕР */
+        .page-footer {
+            text-align: center;
+            padding: 35px 20px;
+            color: #666;
+            border-top: 1px solid #1d1d1d;
+            font-size: 13px;
+            background: transparent !important;
+        }
+
+        .page-footer a {
+            color: #d6a437 !important;
+            text-decoration: none !important;
+            background: transparent !important;
+            padding: 0 !important;
+            border: none !important;
+        }
+
+        /* АДАПТАЦИЯ */
+        @media (max-width: 700px) {
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .news-visual {
+                height: 180px;
+            }
+
+            .news-content {
+                padding: 20px !important;
+            }
+
+            .content-page {
+                padding-top: 30px;
+            }
+
+            .page-subtitle {
+                margin-bottom: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container">
+
+        <div class="logo">
+            <a href="index.html">
+                <img src="images/logo.jpg" alt="BeerHoney">
+            </a>
+        </div>
+
+        <nav class="nav">
+            <a href="index.html">Главная</a>
+            <a href="team.html">Состав</a>
+            <a href="matches.html">Матчи</a>
+            <a href="stats.html">Статистика</a>
+            <a href="news.html">Новости</a>
+        </nav>
+
+    </div>
+</header>
+
+<main class="content-page">
+    <div class="page-container">
+
+        <a href="index.html" class="back-home">
+            ← НА ГЛАВНУЮ
+        </a>
+
+        <h1 class="page-heading">
+            BEER<span>NEWS</span>
+        </h1>
+
+        <p class="page-subtitle">
+            Новости, события и всё, что происходит внутри BEERHONEY.
+        </p>
+
+        <h2 class="section-title">
+            Последние <span>новости</span>
+        </h2>
+
+        <div class="news-grid">
+
+            <!-- НОВОСТЬ 1 -->
+            <article class="news-card">
+
+                <div class="news-visual">
+                    <span>BH</span>
+                </div>
+
+                <div class="news-content">
+
+                    <div class="news-category">
+                        TEAM NEWS
+                    </div>
+
+                    <h2 class="news-title">
+                        Сайт BEERHONEY запущен
+                    </h2>
+
+                    <p class="news-description">
+                        Добро пожаловать на официальный сайт BEERHONEY.
+                        Здесь будут публиковаться результаты матчей,
+                        новости команды и статистика игроков.
+                    </p>
+
+                    <div class="news-date">
+                        BEERHONEY TEAM · 2026
+                    </div>
+
+                </div>
+            </article>
+
+            <!-- НОВОСТЬ 2 -->
+            <article class="news-card">
+
+                <div class="news-visual">
+                    <span>CS2</span>
+                </div>
+
+                <div class="news-content">
+
+                    <div class="news-category">
+                        MATCH NEWS
+                    </div>
+
+                    <h2 class="news-title">
+                        Скоро новые матчи
+                    </h2>
+
+                    <p class="news-description">
+                        Следите за обновлениями. Информация о следующих
+                        играх команды, соперниках и результатах появится здесь.
+                    </p>
+
+                    <div class="news-date">
+                        BEERHONEY TEAM · 2026
+                    </div>
+
+                </div>
+            </article>
+
+        </div>
+
+        <!-- БЛОК ВНИЗУ -->
+        <div class="news-placeholder">
+
+            <strong>НОВОСТИ BEERHONEY</strong>
+
+            Здесь будут появляться новые публикации, анонсы,
+            результаты матчей, турниры и события команды.
+
+        </div>
+
+    </div>
+</main>
+
+<footer class="page-footer">
+    BEERHONEY TEAM © 2026 ·
+    <a href="https://instagram.com/makk_sem" target="_blank">
+        @makk_sem
+    </a>
+</footer>
+
+</body>
+</html>
